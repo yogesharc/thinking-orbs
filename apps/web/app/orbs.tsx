@@ -7,7 +7,7 @@ import { ChatMock, type ChatRow } from "@/components/chat-mock";
 import { Orb, type OrbLook } from "@/registry/orb/orb";
 import { ANDROID_COORDINATE, COMPOSE, composeProps, EXTRAS, EXTRAS_VANILLA, GRADLE, LLMS, props, REPO, SWIFT_PACKAGE, SWIFT_URL, SWIFTUI, swiftProps, USAGE, VANILLA } from "./llms";
 import { LG, orbs, theme, XL, type Item, type Mode } from "./orbs-data";
-import { backers } from "./backers";
+import { backers, type Backer } from "./backers";
 
 /** The same orbs for the grid: each state followed by its variations, states in the order the story meets them. */
 const family = (o: Item) => o.name.split(" · ")[0];
@@ -370,6 +370,16 @@ function Credit({ license }: { license?: boolean }) {
   );
 }
 
+/** A sponsor's logo, linking out; one with a `logoDark` swaps to it on the dark theme. `className` sizes it. */
+export function BackerLink({ backer: s, className = "h-7" }: { backer: Backer; className?: string }) {
+  return (
+    <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block transition-opacity hover:opacity-70">
+      <Image src={s.logo} alt={s.name} width={120} height={24} className={`w-auto ${className} ${s.logoDark ? "hidden light:block" : ""}`} />
+      {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className={`w-auto ${className} light:hidden`} />}
+    </a>
+  );
+}
+
 /**
  * The paid sponsors, framed like an orb card: the thank-you line ending in a link to /advertise, then
  * their logos on the card's inset stage, linking out. A logo with a `logoDark` swaps to it on the dark
@@ -394,10 +404,7 @@ export function Backers() {
       <ul className="flex min-h-24 flex-wrap items-center justify-center gap-x-8 gap-y-5 rounded-2xl bg-foreground/[0.06] px-6 py-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-fill">
         {backers.map((s) => (
           <li key={s.url}>
-            <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block transition-opacity hover:opacity-70">
-              <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-7 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
-              {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-7 w-auto light:hidden" />}
-            </a>
+            <BackerLink backer={s} />
           </li>
         ))}
       </ul>
