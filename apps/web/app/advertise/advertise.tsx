@@ -20,7 +20,7 @@ const NOTES: Record<string, string> = {
 /** Who the site's visitors are, as tags. */
 const AUDIENCE: [string, string[]][] = [
   ["Who", ["Developers", "Designers"]],
-  ["Building", ["Chat apps", "Coding agents", "Copilots"]],
+  ["Building", ["AI Chats", "Agent Harness", "ADE"]],
   ["Good fit for", ["Dev tools", "AI infrastructure", "Design tools"]],
 ];
 
