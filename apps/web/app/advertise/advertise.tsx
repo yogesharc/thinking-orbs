@@ -57,16 +57,16 @@ const tags = (values: string[]) =>
     </span>
   ));
 
-/** The slots as a row of dots: filled for taken, an outline for free. */
+/** The slots as a segmented bar across the card, taken ones filled, with the count under it. */
 function Slots() {
   return (
-    <div className="flex items-center gap-3 text-sm text-muted-foreground">
-      <span className="flex gap-1.5" aria-hidden>
+    <div className="flex flex-col gap-2">
+      <span className="flex gap-1" aria-hidden>
         {Array.from({ length: SLOTS }, (_, i) => (
-          <span key={i} className={`size-2.5 rounded-full ${i < SLOTS - slotsLeft ? "bg-foreground" : "ring-1 ring-foreground/30 ring-inset"}`} />
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i < SLOTS - slotsLeft ? "bg-foreground/70" : "bg-foreground/10"}`} />
         ))}
       </span>
-      <span>{slotsLeft ? `${slotsLeft} out of ${SLOTS} slots open` : `All ${SLOTS} slots taken`}</span>
+      <span className="text-sm text-muted-foreground">{slotsLeft ? `${slotsLeft} out of ${SLOTS} slots open` : `All ${SLOTS} slots taken`}</span>
     </div>
   );
 }
@@ -85,14 +85,14 @@ function Pricing() {
       <Slots />
       {slotsLeft ? (
         <form method="post" action="/advertise/checkout">
-          <button type="submit" className="w-full rounded-lg bg-foreground py-2 text-sm font-medium text-background transition-opacity hover:opacity-85">
+          <button type="submit" className="w-full rounded-lg bg-pink-600 py-2 text-sm font-medium text-white transition-colors hover:bg-pink-700">
             Buy a slot
           </button>
         </form>
       ) : (
         <p className="rounded-lg bg-fill py-2 text-center text-sm text-muted-foreground">Sold out</p>
       )}
-      <p className="text-xs text-muted-foreground">{slotsLeft ? "Live within a day" : "Opens when a sponsor leaves"}</p>
+      <p className="text-xs text-muted-foreground">{slotsLeft ? "Cancel anytime · Live within a day" : "Opens when a sponsor leaves"}</p>
     </div>
   );
 }
