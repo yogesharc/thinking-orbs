@@ -19,6 +19,17 @@ const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
   unavailable: { tone: "off", text: "Checkout couldn't start just now. Try again in a minute." },
 };
 
+/**
+ * The site's traffic, from Vercel Analytics over the last 30 days; update by hand. Vercel counts a
+ * visitor once a day, so these aren't unique people: say "visitors", never "unique".
+ */
+const TRAFFIC = [
+  { value: "~4K", label: "visitors a month" },
+  { value: "~6K", label: "page views a month" },
+  { value: "88%", label: "on desktop" },
+];
+const AUDIENCE = "Most visitors come from the US, India and Europe, and about half find the site through search. Weekly visitors are up about 55% since mid-November.";
+
 const PERKS = [
   "Your logo on the homepage, under the pitch. On desktop it stays in view the whole way down the page.",
   "A direct link to your site.",
@@ -35,7 +46,7 @@ function Slots() {
           <span key={i} className={`size-2.5 rounded-full ${i < SLOTS - slotsLeft ? "bg-foreground" : "ring-1 ring-foreground/30 ring-inset"}`} />
         ))}
       </span>
-      <span>{slotsLeft ? `${slotsLeft} of ${SLOTS} slots left` : `All ${SLOTS} slots taken`}</span>
+      <span>{slotsLeft ? `${slotsLeft} out of ${SLOTS} slots open` : `All ${SLOTS} slots taken`}</span>
     </div>
   );
 }
@@ -99,6 +110,7 @@ export function Advertise({ stars, installs, status }: { stars: number | null; i
   const [mode, setMode] = useState<Mode>("dark");
   const note = status ? NOTES[status] : undefined;
   const stats = [
+    ...TRAFFIC,
     installs != null && { value: compact(installs), label: "npm installs" },
     stars != null && { value: compact(stars), label: "GitHub stars" },
   ].filter(Boolean) as { value: string; label: string }[];
@@ -124,7 +136,7 @@ export function Advertise({ stars, installs, status }: { stars: number | null; i
               tools.
             </p>
           </div>
-          <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          <dl className="grid max-w-lg grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col gap-0.5">
                 <dt className="order-2 text-sm text-muted-foreground">{s.label}</dt>
@@ -132,6 +144,10 @@ export function Advertise({ stars, installs, status }: { stars: number | null; i
               </div>
             ))}
           </dl>
+          <div className="-mt-6 flex flex-col gap-1.5">
+            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">{AUDIENCE}</p>
+            <p className="text-xs text-muted-foreground">Traffic from Vercel Analytics, last 30 days.</p>
+          </div>
           <section className="flex flex-col gap-3">
             <h2 className="text-sm font-medium tracking-[-0.01em]">What you get</h2>
             <ul className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">

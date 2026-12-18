@@ -6,7 +6,7 @@
 export type Sponsor = { name: string; url: string; logo: string; logoDark?: string };
 
 export const sponsors: Sponsor[] = [
-  // { name: "Acme", url: "https://acme.com", logo: "/sponsors/acme.svg" },
+  { name: "Dray", url: "https://drayhq.com?ref=thinkingorbs.com", logo: "/sponsors/dray.svg", logoDark: "/sponsors/dray-dark.svg" },
 ];
 
 /** How many sponsors the site takes at once. */
