@@ -48,7 +48,7 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
           >
             <span className="truncate text-muted-foreground">{r.name}</span>
             <span className="block h-2.5">
-              <span className={`block h-full rounded-r-[4px] transition-opacity group-hover:opacity-80 ${color(r)}`} style={{ width: `${(r.visitors / max) * 100}%` }} />
+              <span className={`block h-full rounded-[4px] transition-opacity group-hover:opacity-80 ${color(r)}`} style={{ width: `${(r.visitors / max) * 100}%` }} />
             </span>
             <span className="text-right text-foreground tabular-nums">{full(r.visitors)}</span>
             <Tip value={share(r.visitors)} label={r.name} />
