@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { dodo, SPONSOR_FIELDS } from "../../dodo";
-import { slotsLeft } from "../../sponsors";
+import { slotsLeft } from "../../backers";
 
 /** The Buy button's form posts here: a fresh Dodo checkout session for the sponsor subscription, then off to it. */
 export async function POST(req: NextRequest) {

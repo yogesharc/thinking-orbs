@@ -4,9 +4,8 @@ import { useState } from "react";
 import { Orb } from "@/registry/orb/orb";
 import { SiteHeader } from "../orbs";
 import { theme, type Mode } from "../orbs-data";
-import { PRICE, SLOTS, slotsLeft, sponsors } from "../sponsors";
-
-const compact = (n: number) => Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+import { backers, PRICE, SLOTS, slotsLeft } from "../backers";
+import { Traffic } from "./traffic-view";
 
 /** What checkout's return says, by Dodo's `status` or ours. Anything else shows nothing. */
 const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
@@ -18,17 +17,6 @@ const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
   sold_out: { tone: "off", text: "The last slot just went. Check back soon." },
   unavailable: { tone: "off", text: "Checkout couldn't start just now. Try again in a minute." },
 };
-
-/**
- * The site's traffic, from Vercel Analytics over the last 30 days; update by hand. Vercel counts a
- * visitor once a day, so these aren't unique people: say "visitors", never "unique".
- */
-const TRAFFIC = [
-  { value: "~4K", label: "visitors a month" },
-  { value: "~6K", label: "page views a month" },
-  { value: "88%", label: "on desktop" },
-];
-const AUDIENCE = "Most visitors come from the US, India and Europe, and about half find the site through search. Weekly visitors are up about 55% since mid-November.";
 
 const PERKS = [
   "Your logo on the homepage, under the pitch. On desktop it stays in view the whole way down the page.",
@@ -94,11 +82,13 @@ function Preview() {
         <span className="h-2 w-36 rounded-full bg-foreground/10" />
         <span className="mt-2 h-8 w-full rounded-lg ring-1 ring-foreground/12" />
       </div>
-      <div className="flex flex-col gap-2">
-        <span className="text-xs text-muted-foreground">Thinking Orbs is supported by these incredible sponsors.</span>
-        <span className="flex items-center gap-2 self-start rounded-lg bg-pink-500/10 px-3 py-1.5 text-xs text-pink-500 ring-1 ring-pink-500/30 light:text-pink-600">
-          <span className="size-3 rounded-[3px] bg-current" />
-          Your logo
+      <div className="flex flex-col rounded-2xl bg-foreground/[0.04] shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_8%,transparent)] light:bg-white light:ring-1 light:ring-foreground/12">
+        <span className="px-4 pt-3 pb-3 text-xs text-muted-foreground">Thinking Orbs is supported by these incredible sponsors.</span>
+        <span className="flex min-h-20 items-center justify-center rounded-2xl bg-foreground/[0.06] shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-fill">
+          <span className="flex items-center gap-2 rounded-lg bg-pink-500/10 px-3 py-1.5 text-xs text-pink-500 ring-1 ring-pink-500/30 light:text-pink-600">
+            <span className="size-3 rounded-[3px] bg-current" />
+            Your logo
+          </span>
         </span>
       </div>
     </div>
@@ -106,14 +96,9 @@ function Preview() {
 }
 
 /** /advertise: who visits, what a slot gets you, and the checkout. */
-export function Advertise({ stars, installs, status }: { stars: number | null; installs: number | null; status?: string }) {
+export function Advertise({ stars, status }: { stars: number | null; status?: string }) {
   const [mode, setMode] = useState<Mode>("dark");
   const note = status ? NOTES[status] : undefined;
-  const stats = [
-    ...TRAFFIC,
-    installs != null && { value: compact(installs), label: "npm installs" },
-    stars != null && { value: compact(stars), label: "GitHub stars" },
-  ].filter(Boolean) as { value: string; label: string }[];
 
   return (
     <div data-mode={mode} className={`${theme(mode)} flex min-h-screen flex-col`}>
@@ -136,18 +121,7 @@ export function Advertise({ stars, installs, status }: { stars: number | null; i
               tools.
             </p>
           </div>
-          <dl className="grid max-w-lg grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-0.5">
-                <dt className="order-2 text-sm text-muted-foreground">{s.label}</dt>
-                <dd className="text-xl font-medium tracking-[-0.02em] tabular-nums">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="-mt-6 flex flex-col gap-1.5">
-            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">{AUDIENCE}</p>
-            <p className="text-xs text-muted-foreground">Traffic from Vercel Analytics, last 30 days.</p>
-          </div>
+          <Traffic />
           <section className="flex flex-col gap-3">
             <h2 className="text-sm font-medium tracking-[-0.01em]">What you get</h2>
             <ul className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
@@ -160,11 +134,11 @@ export function Advertise({ stars, installs, status }: { stars: number | null; i
             </ul>
           </section>
           <Preview />
-          {sponsors.length > 0 && (
+          {backers.length > 0 && (
             <section className="flex flex-col gap-3">
               <h2 className="text-sm font-medium tracking-[-0.01em]">Sponsored by</h2>
               <p className="text-sm text-muted-foreground">
-                {sponsors.map((s, i) => (
+                {backers.map((s, i) => (
                   <span key={s.url}>
                     {i > 0 && ", "}
                     <a href={s.url} target="_blank" rel="sponsored noopener" className="text-foreground hover:underline">

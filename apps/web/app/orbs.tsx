@@ -7,7 +7,7 @@ import { ChatMock, type ChatRow } from "@/components/chat-mock";
 import { Orb, type OrbLook } from "@/registry/orb/orb";
 import { ANDROID_COORDINATE, COMPOSE, composeProps, EXTRAS, EXTRAS_VANILLA, GRADLE, LLMS, props, REPO, SWIFT_PACKAGE, SWIFT_URL, SWIFTUI, swiftProps, USAGE, VANILLA } from "./llms";
 import { LG, orbs, theme, XL, type Item, type Mode } from "./orbs-data";
-import { sponsors } from "./sponsors";
+import { backers } from "./backers";
 
 /** The same orbs for the grid: each state followed by its variations, states in the order the story meets them. */
 const family = (o: Item) => o.name.split(" · ")[0];
@@ -371,36 +371,42 @@ function Credit({ license }: { license?: boolean }) {
 }
 
 /**
- * The paid sponsors' logos, linking out, under a thank-you line that ends in a link to /advertise. A logo
- * with a `logoDark` swaps to it on the dark theme. With no one to thank yet, only the link shows.
+ * The paid sponsors, framed like an orb card: the thank-you line ending in a link to /advertise, then
+ * their logos on the card's inset stage, linking out. A logo with a `logoDark` swaps to it on the dark
+ * theme. With no one to thank yet, only the link shows. Ad blockers hide anything whose id, class or
+ * asset path says "ad" or "sponsor", so nothing here does.
  */
-export function Sponsors() {
+export function Backers() {
+  if (!backers.length)
+    return (
+      <Link href="/advertise" className={`self-start text-sm ${UNDERLINE}`}>
+        Advertise with us
+      </Link>
+    );
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm text-muted-foreground">
-        {sponsors.length > 0 && "Thinking Orbs is supported by these incredible sponsors. "}
+    <div className={`flex w-full flex-col rounded-2xl bg-foreground/[0.04] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)]! light:ring-1 light:ring-foreground/12 ${EDGE}`}>
+      <p className="px-4 pt-3 pb-3 text-sm text-muted-foreground">
+        Thinking Orbs is supported by these incredible sponsors.{" "}
         <Link href="/advertise" className={UNDERLINE}>
           Advertise with us
         </Link>
       </p>
-      {sponsors.length > 0 && (
-        <ul className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {sponsors.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block opacity-70 transition-opacity hover:opacity-100">
-                <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-5 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
-                {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-5 w-auto light:hidden" />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="flex min-h-24 flex-wrap items-center justify-center gap-x-8 gap-y-5 rounded-2xl bg-foreground/[0.06] px-6 py-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-fill">
+        {backers.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block transition-opacity hover:opacity-70">
+              <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-7 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
+              {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-7 w-auto light:hidden" />}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-/** The pitch: name, one line on what it is, the install bar and who made it; `sponsors` adds their logos underneath. */
-export function Hero({ license, installs, sponsors }: { license?: boolean; installs?: number | null; sponsors?: boolean }) {
+/** The pitch: name, one line on what it is, the install bar and who made it; `backers` adds the sponsors underneath. */
+export function Hero({ license, installs, backers }: { license?: boolean; installs?: number | null; backers?: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -423,9 +429,9 @@ export function Hero({ license, installs, sponsors }: { license?: boolean; insta
         <CopyPrompt />
         <Credit license={license} />
       </div>
-      {sponsors && (
-        <div className="mt-4">
-          <Sponsors />
+      {backers && (
+        <div className="mt-4 flex flex-col">
+          <Backers />
         </div>
       )}
     </div>
@@ -854,7 +860,7 @@ export function Orbs({ stars, installs }: { stars: number | null; installs: numb
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-12 px-4 py-12 sm:px-8 xl:grid xl:grid-cols-[20rem_minmax(0,1fr)] xl:items-start xl:gap-x-12 xl:gap-y-0 xl:py-0">
         <header className="xl:sticky xl:top-12 xl:col-start-1 xl:row-start-1 xl:flex xl:h-[calc(100vh-3rem)] xl:items-center xl:pb-12">
-          <Hero license installs={installs} sponsors />
+          <Hero license installs={installs} backers />
         </header>
         {/* The chat spans the cards and the guide, so it stays pinned while the last rows reach the pick line on tall screens. */}
         <div className="flex flex-col gap-12 xl:col-start-2 xl:row-start-1 xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-x-12 xl:gap-y-0">

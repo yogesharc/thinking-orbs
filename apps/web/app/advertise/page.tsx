@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { installs, stars } from "../stars";
+import { stars } from "../stars";
 import { Advertise } from "./advertise";
 import "@/components/page.css";
 
@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: PageProps<"/advertise">) {
   const { status } = await searchParams;
   return (
     <main className="flex flex-1 flex-col">
-      <Advertise stars={await stars()} installs={await installs()} status={typeof status === "string" ? status : undefined} />
+      <Advertise stars={await stars()} status={typeof status === "string" ? status : undefined} />
     </main>
   );
 }
