@@ -21,7 +21,6 @@ const NOTES: Record<string, string> = {
 const AUDIENCE: [string, string[]][] = [
   ["Who", ["Developers", "Designers"]],
   ["Building", ["AI Chats", "Agent Harness", "ADE"]],
-  ["Good fit for", ["Dev tools", "AI infrastructure", "Design tools"]],
 ];
 
 const PERKS: [string, string][] = [
