@@ -13,7 +13,8 @@ const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
   active: { tone: "ok", text: "Thanks, your slot is booked. Your logo goes live within a day, and you'll get an email when it's up." },
   succeeded: { tone: "ok", text: "Thanks, your slot is booked. Your logo goes live within a day, and you'll get an email when it's up." },
   failed: { tone: "off", text: "The payment didn't go through, so nothing was charged. You can try again below." },
-  cancelled: { tone: "off", text: "Checkout was cancelled, so nothing was charged." },
+  cancelled: { tone: "off", text: "Checkout was cancelled. You can start again below." },
+  left: { tone: "off", text: "You left checkout. Your slot isn't booked; you can start again below." },
   sold_out: { tone: "off", text: "The last slot just went. Check back soon." },
   unavailable: { tone: "off", text: "Checkout couldn't start just now. Try again in a minute." },
 };

@@ -13,6 +13,8 @@ export async function POST(req: NextRequest) {
       product_cart: [{ product_id: product, quantity: 1 }],
       custom_fields: [...SPONSOR_FIELDS],
       return_url: new URL("/advertise", req.nextUrl.origin).toString(),
+      // Without it Dodo hides checkout's back button.
+      cancel_url: new URL("/advertise?status=left", req.nextUrl.origin).toString(),
     });
     if (!session.checkout_url) return back("unavailable");
     return Response.redirect(session.checkout_url, 303);
