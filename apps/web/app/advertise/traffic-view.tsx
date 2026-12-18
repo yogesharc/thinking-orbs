@@ -24,18 +24,15 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-type Row = { name: string; visitors: number; search?: boolean };
+type Row = { name: string; visitors: number };
 
 /** A ranked list: name, a bar from one baseline, the count. Hover or focus a row for its share of visitors. */
-function Bars({ title, sub, rows, color, children }: { title: string; sub?: React.ReactNode; rows: Row[]; color: (row: Row) => string; children?: React.ReactNode }) {
+function Bars({ title, rows, children }: { title: string; rows: Row[]; children?: React.ReactNode }) {
   const max = Math.max(...rows.map((r) => r.visitors));
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div className="flex items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-sm font-medium">{title}</h3>
-          {sub}
-        </div>
+        <h3 className="text-sm font-medium">{title}</h3>
         <span className="text-xs text-muted-foreground">Visitors</span>
       </div>
       <ul className="flex flex-col">
@@ -48,7 +45,7 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
           >
             <span className="truncate text-muted-foreground">{r.name}</span>
             <span className="block h-2.5">
-              <span className={`block h-full rounded-[4px] transition-opacity group-hover:opacity-80 ${color(r)}`} style={{ width: `${(r.visitors / max) * 100}%` }} />
+              <span className="block h-full rounded-[4px] bg-foreground/70 transition-opacity group-hover:opacity-80" style={{ width: `${(r.visitors / max) * 100}%` }} />
             </span>
             <span className="text-right text-foreground tabular-nums">{full(r.visitors)}</span>
             <Tip value={share(r.visitors)} label={r.name} />
@@ -60,7 +57,7 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
   );
 }
 
-/** /advertise's traffic, laid out like an analytics view: the headline numbers, then where visitors come from. */
+/** /advertise's traffic, laid out like an analytics view: the headline numbers, then which countries visitors come from. */
 export function Traffic() {
   return (
     <section className="flex flex-col gap-6">
@@ -69,27 +66,9 @@ export function Traffic() {
         <Stat label="Page views" value={TRAFFIC.pageViews} />
         <Stat label="Desktop" value={TRAFFIC.desktop} />
       </dl>
-      <Bars title="Countries" rows={TRAFFIC.countries} color={() => "bg-foreground/70"}>
+      <Bars title="Countries" rows={TRAFFIC.countries}>
         <p className="text-xs text-muted-foreground">+ {full(TRAFFIC.otherCountries)} from other countries</p>
       </Bars>
-      <Bars
-        title="Referrers"
-        sub={
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <span>About half of visitors come from search.</span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-[2px] bg-pink-500 light:bg-pink-600" />
-              Search
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-[2px] bg-foreground/40 light:bg-foreground/35" />
-              Other
-            </span>
-          </p>
-        }
-        rows={TRAFFIC.referrers}
-        color={(r) => (r.search ? "bg-pink-500 light:bg-pink-600" : "bg-foreground/40 light:bg-foreground/35")}
-      />
       <p className="text-xs text-muted-foreground">Vercel Analytics, last 30 days</p>
     </section>
   );

@@ -17,14 +17,4 @@ export const TRAFFIC = {
     { name: "Singapore", visitors: 101 },
   ],
   otherCountries: 1598,
-  /** `search` marks the search engines, drawn in the accent. */
-  referrers: [
-    { name: "Direct", visitors: 2037 },
-    { name: "Google", visitors: 1655, search: true },
-    { name: "Bing", visitors: 165, search: true },
-    { name: "DuckDuckGo", visitors: 82, search: true },
-    { name: "GitHub", visitors: 81 },
-    { name: "Brave Search", visitors: 62, search: true },
-    { name: "X", visitors: 57 },
-  ],
 };
