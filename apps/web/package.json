@@ -11,6 +11,7 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "dialkit": "^2.0.2",
+    "dodopayments": "^2.67.0",
     "motion": "^13.4.5",
     "next": "16.3.5",
     "react": "19.2.8",

@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChatMock, type ChatRow } from "@/components/chat-mock";
 import { Orb, type OrbLook } from "@/registry/orb/orb";
 import { ANDROID_COORDINATE, COMPOSE, composeProps, EXTRAS, EXTRAS_VANILLA, GRADLE, LLMS, props, REPO, SWIFT_PACKAGE, SWIFT_URL, SWIFTUI, swiftProps, USAGE, VANILLA } from "./llms";
 import { LG, orbs, theme, XL, type Item, type Mode } from "./orbs-data";
+import { backers, type Backer } from "./backers";
 
 /** The same orbs for the grid: each state followed by its variations, states in the order the story meets them. */
 const family = (o: Item) => o.name.split(" · ")[0];
@@ -368,8 +370,50 @@ function Credit({ license }: { license?: boolean }) {
   );
 }
 
-/** The pitch: name, one line on what it is, the install bar and who made it. */
-export function Hero({ license, installs }: { license?: boolean; installs?: number | null }) {
+/** A sponsor's logo, linking out; one with a `logoDark` swaps to it on the dark theme. `className` sizes it. */
+export function BackerLink({ backer: s, className = "h-7" }: { backer: Backer; className?: string }) {
+  return (
+    <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block transition-opacity hover:opacity-70">
+      <Image src={s.logo} alt={s.name} width={120} height={24} className={`w-auto ${className} ${s.logoDark ? "hidden light:block" : ""}`} />
+      {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className={`w-auto ${className} light:hidden`} />}
+    </a>
+  );
+}
+
+/**
+ * The paid sponsors, framed like an orb card: the thank-you line ending in a link to /advertise, then
+ * their logos on the card's inset stage, linking out. A logo with a `logoDark` swaps to it on the dark
+ * theme. With no one to thank yet, only the link shows. Ad blockers hide anything whose id, class or
+ * asset path says "ad" or "sponsor", so nothing here does.
+ */
+export function Backers() {
+  if (!backers.length)
+    return (
+      <Link href="/advertise" className={`self-start text-sm ${UNDERLINE}`}>
+        Advertise with us
+      </Link>
+    );
+  return (
+    <div className={`flex w-full flex-col rounded-2xl bg-foreground/[0.04] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)]! light:ring-1 light:ring-foreground/12 ${EDGE}`}>
+      <p className="px-4 pt-3 pb-3 text-sm text-muted-foreground">
+        Thinking Orbs is supported by these incredible sponsors.{" "}
+        <Link href="/advertise" className={UNDERLINE}>
+          Advertise with us
+        </Link>
+      </p>
+      <ul className="flex min-h-24 flex-wrap items-center justify-center gap-x-8 gap-y-5 rounded-2xl bg-foreground/[0.06] px-6 py-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-fill">
+        {backers.map((s) => (
+          <li key={s.url}>
+            <BackerLink backer={s} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The pitch: name, one line on what it is, the install bar and who made it; `backers` adds the sponsors underneath. */
+export function Hero({ license, installs, backers }: { license?: boolean; installs?: number | null; backers?: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -392,6 +436,11 @@ export function Hero({ license, installs }: { license?: boolean; installs?: numb
         <CopyPrompt />
         <Credit license={license} />
       </div>
+      {backers && (
+        <div className="mt-4 flex flex-col">
+          <Backers />
+        </div>
+      )}
     </div>
   );
 }
@@ -400,14 +449,14 @@ export function Hero({ license, installs }: { license?: boolean; installs?: numb
 // The marker oval draws on the first page load only, not on every remount after client navigation.
 let markerDrawn = false;
 
-/** GitHub stars and the theme switch, with the Playground link, Sponsor or the View all switch when the page has them. */
+/** GitHub stars and the theme switch, with the Playground link, Advertise or the View all switch when the page has them. */
 export function TopBar({
   stars,
   mode,
   onMode,
   view,
   onView,
-  sponsor,
+  advertise,
   playground,
   className = "",
 }: {
@@ -416,7 +465,8 @@ export function TopBar({
   onMode: (mode: Mode) => void;
   view?: "list" | "grid";
   onView?: (view: "list" | "grid") => void;
-  sponsor?: boolean;
+  /** Show the Advertise link; `"here"` lights it, for /advertise itself. */
+  advertise?: boolean | "here";
   /** Show the Playground link; `"here"` lights it, for the playground itself. */
   playground?: boolean | "here";
   className?: string;
@@ -451,10 +501,14 @@ export function TopBar({
           )}
         </Link>
       )}
-      {sponsor && (
-        <a href="https://www.patreon.com/c/yogesharc" target="_blank" rel="noopener" className="text-muted-foreground transition-colors hover:text-foreground">
-          Sponsor
-        </a>
+      {advertise && (
+        <Link
+          href="/advertise"
+          aria-current={advertise === "here" ? "page" : undefined}
+          className={`transition-colors ${advertise === "here" ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          Advertise
+        </Link>
       )}
       {view && onView && (
         // Small screens only ever show the grid with the chat, so there's nothing to switch.
@@ -548,27 +602,14 @@ function Sparkle({ className }: { className?: string }) {
   );
 }
 
-/** Dray's mark, from Dray's own assets. */
-function DrayMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 76 96" fill="currentColor" aria-hidden className={className}>
-      <path d="M48.2787 0C49.9989 5.053e-08 51.3934 1.4046 51.3934 3.13726V8.78431C51.3934 17.4476 58.3661 24.4706 66.9672 24.4706H72.8852C74.6055 24.4706 76 25.8752 76 27.6078V68.3922C76 70.1248 74.6055 71.5294 72.8852 71.5294H66.9672C58.3661 71.5294 51.3934 78.5524 51.3934 87.2157V92.8627C51.3934 94.5954 49.9989 96 48.2787 96H0.155738C0.0697261 96 0 95.9298 0 95.8431V64.7843C0 64.6977 0.0697261 64.6275 0.155738 64.6275H29.2787C37.8798 64.6275 44.8525 57.6045 44.8525 48.9412V47.0588C44.8525 38.3955 37.8798 31.3726 29.2787 31.3726H0.155738C0.0697261 31.3726 0 31.3023 0 31.2157V0.156863C0 0.0702299 0.0697261 0 0.155738 0H48.2787Z" />
-    </svg>
-  );
-}
-
-/** Yogesh's tools, this one first and in full colour. */
+/** The site's name, home. */
 function Tools() {
   return (
-    <nav aria-label="More tools by Yogesh" className="flex items-center gap-4 text-sm">
+    <nav aria-label="Thinking Orbs" className="flex items-center gap-4 text-sm">
       <Link href="/" aria-current="page" className="flex items-center gap-1.5 text-foreground">
         <Orb size={20} />
         Thinking Orbs
       </Link>
-      <a href="https://drayhq.com?ref=thinkingorbs.com" target="_blank" rel="noopener" className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground">
-        <DrayMark className="h-3 w-auto" />
-        Dray
-      </a>
     </nav>
   );
 }
@@ -793,11 +834,11 @@ export function Docs({ className = "", llms }: { className?: string; llms?: bool
 }
 
 /**
- * The row across the top of every shipped page: contents on the left, the tools centred (equal side
- * columns keep them centred whatever sits beside them), then Playground, Sponsor and the switches.
+ * The row across the top of every shipped page: contents on the left, the name centred (equal side
+ * columns keep them centred whatever sits beside them), then Playground, Advertise and the switches.
  * On phones the contents drop out and the switches wrap under the tools. `page` says which page it's on.
  */
-export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: number | null; mode: Mode; onMode: (mode: Mode) => void; page?: "home" | "playground" }) {
+export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: number | null; mode: Mode; onMode: (mode: Mode) => void; page?: "home" | "playground" | "advertise" }) {
   return (
     <div className="z-10 mx-auto flex w-full max-w-[90rem] shrink-0 flex-col items-start gap-4 px-4 py-3 sm:px-8 md:grid md:h-12 md:items-center md:gap-4 md:py-0 md:grid-cols-[1fr_auto_1fr] xl:sticky xl:top-0">
       <div className="hidden md:block">
@@ -806,7 +847,7 @@ export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: numb
       <div className="md:col-start-2">
         <Tools />
       </div>
-      <TopBar stars={stars} mode={mode} onMode={onMode} playground={page === "playground" ? "here" : true} sponsor className="justify-self-end" />
+      <TopBar stars={stars} mode={mode} onMode={onMode} playground={page === "playground" ? "here" : true} advertise={page === "advertise" ? "here" : true} className="justify-self-end" />
     </div>
   );
 }
@@ -826,7 +867,7 @@ export function Orbs({ stars, installs }: { stars: number | null; installs: numb
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-12 px-4 py-12 sm:px-8 xl:grid xl:grid-cols-[20rem_minmax(0,1fr)] xl:items-start xl:gap-x-12 xl:gap-y-0 xl:py-0">
         <header className="xl:sticky xl:top-12 xl:col-start-1 xl:row-start-1 xl:flex xl:h-[calc(100vh-3rem)] xl:items-center xl:pb-12">
-          <Hero license installs={installs} />
+          <Hero license installs={installs} backers />
         </header>
         {/* The chat spans the cards and the guide, so it stays pinned while the last rows reach the pick line on tall screens. */}
         <div className="flex flex-col gap-12 xl:col-start-2 xl:row-start-1 xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-x-12 xl:gap-y-0">
