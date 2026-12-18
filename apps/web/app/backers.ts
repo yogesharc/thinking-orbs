@@ -1,7 +1,7 @@
 /**
  * Paid sponsors, added by hand from the Dodo dashboard: each subscription there carries the company
- * name, website and logo link checkout asked for. Logos go in `public/backers/`; `logoDark` is for a
- * logo that doesn't read on the dark theme. Remove a sponsor once their subscription ends.
+ * name and website checkout asked for, and the logo comes from that website. Logos go in
+ * `public/backers/`; `logoDark` is for a logo that doesn't read on the dark theme. Remove a sponsor once their subscription ends.
  * Ad blockers hide anything whose path, id or class says "ad" or "sponsor", hence "backers" here.
  */
 export type Backer = { name: string; url: string; logo: string; logoDark?: string };
