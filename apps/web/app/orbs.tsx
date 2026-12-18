@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChatMock, type ChatRow } from "@/components/chat-mock";
 import { Orb, type OrbLook } from "@/registry/orb/orb";
 import { ANDROID_COORDINATE, COMPOSE, composeProps, EXTRAS, EXTRAS_VANILLA, GRADLE, LLMS, props, REPO, SWIFT_PACKAGE, SWIFT_URL, SWIFTUI, swiftProps, USAGE, VANILLA } from "./llms";
 import { LG, orbs, theme, XL, type Item, type Mode } from "./orbs-data";
+import { sponsors } from "./sponsors";
 
 /** The same orbs for the grid: each state followed by its variations, states in the order the story meets them. */
 const family = (o: Item) => o.name.split(" · ")[0];
@@ -368,8 +370,39 @@ function Credit({ license }: { license?: boolean }) {
   );
 }
 
-/** The pitch: name, one line on what it is, the install bar and who made it. */
-export function Hero({ license, installs }: { license?: boolean; installs?: number | null }) {
+/**
+ * The paid sponsors' logos, linking out. A logo with a `logoDark` swaps to it on the dark theme. With none
+ * yet, a quiet "Your logo here" link to /advertise holds the spot.
+ */
+export function Sponsors() {
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-xs text-muted-foreground">Sponsors</span>
+      {sponsors.length ? (
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          {sponsors.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block opacity-70 transition-opacity hover:opacity-100">
+                <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-5 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
+                {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-5 w-auto light:hidden" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Link
+          href="/advertise"
+          className="self-start rounded-lg px-3 py-1.5 text-xs text-muted-foreground outline-1 outline-foreground/15 outline-dashed transition-colors hover:text-foreground hover:outline-foreground/40"
+        >
+          Your logo here
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** The pitch: name, one line on what it is, the install bar and who made it; `sponsors` adds their logos underneath. */
+export function Hero({ license, installs, sponsors }: { license?: boolean; installs?: number | null; sponsors?: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -392,6 +425,11 @@ export function Hero({ license, installs }: { license?: boolean; installs?: numb
         <CopyPrompt />
         <Credit license={license} />
       </div>
+      {sponsors && (
+        <div className="mt-4">
+          <Sponsors />
+        </div>
+      )}
     </div>
   );
 }
@@ -400,14 +438,14 @@ export function Hero({ license, installs }: { license?: boolean; installs?: numb
 // The marker oval draws on the first page load only, not on every remount after client navigation.
 let markerDrawn = false;
 
-/** GitHub stars and the theme switch, with the Playground link, Sponsor or the View all switch when the page has them. */
+/** GitHub stars and the theme switch, with the Playground link, Advertise or the View all switch when the page has them. */
 export function TopBar({
   stars,
   mode,
   onMode,
   view,
   onView,
-  sponsor,
+  advertise,
   playground,
   className = "",
 }: {
@@ -416,7 +454,8 @@ export function TopBar({
   onMode: (mode: Mode) => void;
   view?: "list" | "grid";
   onView?: (view: "list" | "grid") => void;
-  sponsor?: boolean;
+  /** Show the Advertise link; `"here"` lights it, for /advertise itself. */
+  advertise?: boolean | "here";
   /** Show the Playground link; `"here"` lights it, for the playground itself. */
   playground?: boolean | "here";
   className?: string;
@@ -451,10 +490,14 @@ export function TopBar({
           )}
         </Link>
       )}
-      {sponsor && (
-        <a href="https://www.patreon.com/c/yogesharc" target="_blank" rel="noopener" className="text-muted-foreground transition-colors hover:text-foreground">
-          Sponsor
-        </a>
+      {advertise && (
+        <Link
+          href="/advertise"
+          aria-current={advertise === "here" ? "page" : undefined}
+          className={`transition-colors ${advertise === "here" ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          Advertise
+        </Link>
       )}
       {view && onView && (
         // Small screens only ever show the grid with the chat, so there's nothing to switch.
@@ -794,10 +837,10 @@ export function Docs({ className = "", llms }: { className?: string; llms?: bool
 
 /**
  * The row across the top of every shipped page: contents on the left, the tools centred (equal side
- * columns keep them centred whatever sits beside them), then Playground, Sponsor and the switches.
+ * columns keep them centred whatever sits beside them), then Playground, Advertise and the switches.
  * On phones the contents drop out and the switches wrap under the tools. `page` says which page it's on.
  */
-export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: number | null; mode: Mode; onMode: (mode: Mode) => void; page?: "home" | "playground" }) {
+export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: number | null; mode: Mode; onMode: (mode: Mode) => void; page?: "home" | "playground" | "advertise" }) {
   return (
     <div className="z-10 mx-auto flex w-full max-w-[90rem] shrink-0 flex-col items-start gap-4 px-4 py-3 sm:px-8 md:grid md:h-12 md:items-center md:gap-4 md:py-0 md:grid-cols-[1fr_auto_1fr] xl:sticky xl:top-0">
       <div className="hidden md:block">
@@ -806,7 +849,7 @@ export function SiteHeader({ stars, mode, onMode, page = "home" }: { stars: numb
       <div className="md:col-start-2">
         <Tools />
       </div>
-      <TopBar stars={stars} mode={mode} onMode={onMode} playground={page === "playground" ? "here" : true} sponsor className="justify-self-end" />
+      <TopBar stars={stars} mode={mode} onMode={onMode} playground={page === "playground" ? "here" : true} advertise={page === "advertise" ? "here" : true} className="justify-self-end" />
     </div>
   );
 }
@@ -826,7 +869,7 @@ export function Orbs({ stars, installs }: { stars: number | null; installs: numb
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-12 px-4 py-12 sm:px-8 xl:grid xl:grid-cols-[20rem_minmax(0,1fr)] xl:items-start xl:gap-x-12 xl:gap-y-0 xl:py-0">
         <header className="xl:sticky xl:top-12 xl:col-start-1 xl:row-start-1 xl:flex xl:h-[calc(100vh-3rem)] xl:items-center xl:pb-12">
-          <Hero license installs={installs} />
+          <Hero license installs={installs} sponsors />
         </header>
         {/* The chat spans the cards and the guide, so it stays pinned while the last rows reach the pick line on tall screens. */}
         <div className="flex flex-col gap-12 xl:col-start-2 xl:row-start-1 xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-x-12 xl:gap-y-0">

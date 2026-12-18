@@ -64,6 +64,10 @@ The chat mock deliberately copies how Dray's transcript renders a turn (row word
 
 Shipped files must never import anything gitignored — a clean clone won't build. To check, copy only tracked files to a temp dir and run `next build` there.
 
+### Sponsors
+
+`/advertise` sells sponsor slots: `app/sponsors.ts` holds `SLOTS`, `PRICE` (display only; the charge is the Dodo product's) and the active sponsors, added by hand with logos in `public/sponsors/`, and slots left count from it. Buy posts to `app/advertise/checkout/route.ts`, which opens a Dodo checkout session asking for company name, website and logo link (`SPONSOR_FIELDS` in `app/dodo.ts`). Dodo's webhook (`app/api/dodo/webhook/route.ts`) emails those through Resend on `subscription.active`, and again when a subscription ends. Env vars are in `apps/web/.env.example`. The homepage shows the logos under the pitch (`Sponsors` in `orbs.tsx`), or "Your logo here" when there are none.
+
 ### The playground
 
 `app/playground/` is the committed orb playground: the states down the left (↑ ↓ steps through them), one big orb with the same orb at 24px beside its chat line under it, and a DialKit panel on the right for shape and render (every export of `shapes.ts` and `renders.ts`), color, size, speed and tuning params, with Copy and Reset (which keeps shape and render) under it. `playground.css` strips DialKit's chrome (card, header, collapse); flat renders drop the Tilt slider. It renders the shipped `<Orb>` from the registry, and Copy writes the settings as `<Orb … />` JSX with the imports it needs and defaults left out. State-specific tuning (hop rates, lens size and the like) stays in code, not the panel. If Tailwind stops styling a folder that was just un-ignored, clear `.next` and restart the dev server: Turbopack caches the compiled CSS by content.

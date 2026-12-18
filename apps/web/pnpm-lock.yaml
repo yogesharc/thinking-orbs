@@ -14,6 +14,9 @@ importers:
       dialkit:
         specifier: ^2.0.2
         version: 2.0.2(motion@13.4.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      dodopayments:
+        specifier: ^2.67.0
+        version: 2.67.0
       motion:
         specifier: ^13.4.5
         version: 13.4.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1015,6 +1018,10 @@ packages:
     resolution: {integrity: sha512-35mSku4ZXK0vfCuHEDAwt55dg2jNajHZ1odvF+8SSr82EsZY4QmXfuWso8oEd8zRhVObSN18aM0CjSdoBX7zIw==}
     engines: {node: '>=0.10.0'}
 
+  dodopayments@2.67.0:
+    resolution: {integrity: sha512-u/zO26/xStcpyxXXw4LOSbNT2+kB9c/t6C5ZKey+4CO5aC2liJnaPj1QoDTXix59OtoXGBuKhe+uEqAe8Q9+3A==}
+    hasBin: true
+
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
@@ -1924,6 +1931,9 @@ packages:
 
   stable-hash@0.0.5:
     resolution: {integrity: sha512-+L3ccpzibovGXFK+Ap/f8LOS0ahMrHTf3xu7mMLSpEGU0EO9ucaysSylKo9eRDFNhWve/y275iPmIZ4z39a9iA==}
+
+  standardwebhooks@1.4.2:
+    resolution: {integrity: sha512-o+vfJtMhDfyEYh9d8qdPcr4OWN7uhru7CARM+sGaGtvc4c8+Sc/tCCFIsixuZK+lGFexM1TRXY4rAKUe7QUHbA==}
 
   stop-iteration-iterator@1.1.0:
     resolution: {integrity: sha512-eLoXW/DHyl62zxY4SCaIgnRhuMr6ri4juEYARS8E6sCEqzKpOiE521Ucofdx+KnDZl5xmvGYaaKCk5FEOxJCoQ==}
@@ -2962,6 +2972,10 @@ snapshots:
   doctrine@2.1.0:
     dependencies:
       esutils: 2.0.3
+
+  dodopayments@2.67.0:
+    dependencies:
+      standardwebhooks: 1.4.2
 
   dunder-proto@1.0.1:
     dependencies:
@@ -4056,6 +4070,8 @@ snapshots:
   source-map-js@1.2.1: {}
 
   stable-hash@0.0.5: {}
+
+  standardwebhooks@1.4.2: {}
 
   stop-iteration-iterator@1.1.0:
     dependencies:
