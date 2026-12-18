@@ -25,12 +25,14 @@ async function verified(id: unknown) {
  * typed by anyone, so the thank-you only shows once Dodo says the subscription is active.
  */
 export default async function Page({ searchParams }: PageProps<"/advertise/thanks">) {
-  const { subscription_id } = await searchParams;
-  const status = await verified(subscription_id);
+  const { subscription_id, status: returned } = await searchParams;
+  // A checkout that expires or fails can come back with no subscription to look up; only then is the
+  // returned status trusted, and only to send the buyer back.
+  const status = (await verified(subscription_id)) ?? (typeof returned === "string" && FAILED.includes(returned) ? returned : null);
   if (status && FAILED.includes(status)) redirect(`/advertise?status=${status}`);
   return (
     <main className="flex flex-1 flex-col">
-      <Thanks stars={await stars()} paid={status === "active"} />
+      <Thanks stars={await stars()} paid={status === "active"} recheck={typeof subscription_id === "string" && !!subscription_id} />
     </main>
   );
 }
