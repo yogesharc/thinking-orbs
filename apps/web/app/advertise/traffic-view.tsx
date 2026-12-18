@@ -63,7 +63,7 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
 /** /advertise's traffic, laid out like an analytics view: the headline numbers, then where visitors come from. */
 export function Traffic() {
   return (
-    <section className="flex flex-col gap-6 rounded-2xl bg-foreground/[0.04] p-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)] light:ring-1 light:ring-foreground/12">
+    <section className="flex flex-col gap-6">
       <dl className="grid grid-cols-3 gap-2 sm:gap-3">
         <Stat label="Visitors" value={compact(TRAFFIC.visitors)} />
         <Stat label="Page views" value={TRAFFIC.pageViews} />
