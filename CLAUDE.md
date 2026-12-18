@@ -66,7 +66,7 @@ Shipped files must never import anything gitignored — a clean clone won't buil
 
 ### Sponsors
 
-`/advertise` sells sponsor slots: `app/sponsors.ts` holds `SLOTS`, `PRICE` (display only; the charge is the Dodo product's) and the active sponsors, added by hand with logos in `public/sponsors/`, and slots left count from it. Buy posts to `app/advertise/checkout/route.ts`, which opens a Dodo checkout session asking for company name, website and logo link (`SPONSOR_FIELDS` in `app/dodo.ts`). Dodo's webhook (`app/api/dodo/webhook/route.ts`) emails those through Resend on `subscription.active`, and again when a subscription ends. Env vars are in `apps/web/.env.example`. The homepage shows the logos under the pitch (`Sponsors` in `orbs.tsx`), or "Your logo here" when there are none.
+`/advertise` sells sponsor slots: `app/sponsors.ts` holds `SLOTS`, `PRICE` (display only; the charge is the Dodo product's) and the active sponsors, added by hand with logos in `public/sponsors/`, and slots left count from it. Buy posts to `app/advertise/checkout/route.ts`, which opens a Dodo checkout session asking for company name, website and logo link (`SPONSOR_FIELDS` in `app/dodo.ts`). Dodo's webhook (`app/api/dodo/webhook/route.ts`) emails those through Resend on `subscription.active`, and again when a subscription ends. Env vars are in `apps/web/.env.example`. The homepage shows the logos under the pitch (`Sponsors` in `orbs.tsx`) with a thank-you line above and an "Advertise with us" link after.
 
 ### The playground
 

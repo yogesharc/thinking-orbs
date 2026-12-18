@@ -371,32 +371,28 @@ function Credit({ license }: { license?: boolean }) {
 }
 
 /**
- * The paid sponsors' logos, linking out. A logo with a `logoDark` swaps to it on the dark theme. With none
- * yet, a quiet "Your logo here" link to /advertise holds the spot.
+ * The paid sponsors' logos, linking out, then a link to /advertise. A logo with a `logoDark` swaps to it on
+ * the dark theme. The thank-you line only shows once there's someone to thank.
  */
 export function Sponsors() {
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-xs text-muted-foreground">Sponsors</span>
-      {sponsors.length ? (
-        <ul className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {sponsors.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block opacity-70 transition-opacity hover:opacity-100">
-                <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-5 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
-                {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-5 w-auto light:hidden" />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <Link
-          href="/advertise"
-          className="self-start rounded-lg px-3 py-1.5 text-xs text-muted-foreground outline-1 outline-foreground/15 outline-dashed transition-colors hover:text-foreground hover:outline-foreground/40"
-        >
-          Your logo here
-        </Link>
-      )}
+    <div className="flex flex-col gap-3">
+      {sponsors.length > 0 && <p className="text-sm text-muted-foreground">Thinking Orbs is supported by these incredible sponsors.</p>}
+      <ul className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        {sponsors.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="block opacity-70 transition-opacity hover:opacity-100">
+              <Image src={s.logo} alt={s.name} width={120} height={24} className={`h-5 w-auto ${s.logoDark ? "hidden light:block" : ""}`} />
+              {s.logoDark && <Image src={s.logoDark} alt={s.name} width={120} height={24} className="h-5 w-auto light:hidden" />}
+            </a>
+          </li>
+        ))}
+        <li>
+          <Link href="/advertise" className={`text-sm ${UNDERLINE}`}>
+            Advertise with us
+          </Link>
+        </li>
+      </ul>
     </div>
   );
 }

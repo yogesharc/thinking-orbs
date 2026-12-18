@@ -95,7 +95,7 @@ function Preview() {
         <span className="mt-2 h-8 w-full rounded-lg ring-1 ring-foreground/12" />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-xs text-muted-foreground">Sponsors</span>
+        <span className="text-xs text-muted-foreground">Thinking Orbs is supported by these incredible sponsors.</span>
         <span className="flex items-center gap-2 self-start rounded-lg bg-pink-500/10 px-3 py-1.5 text-xs text-pink-500 ring-1 ring-pink-500/30 light:text-pink-600">
           <span className="size-3 rounded-[3px] bg-current" />
           Your logo
