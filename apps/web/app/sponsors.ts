@@ -1,7 +1,7 @@
 /**
- * Paid sponsors, added by hand once a sponsor has paid and sent their details. Logos go in
- * `public/sponsors/`; `logoDark` is for a logo that doesn't read on the dark theme. Remove a sponsor
- * when their subscription is cancelled or expires: the webhook emails when that happens.
+ * Paid sponsors, added by hand from the Dodo dashboard: each subscription there carries the company
+ * name, website and logo link checkout asked for. Logos go in `public/sponsors/`; `logoDark` is for a
+ * logo that doesn't read on the dark theme. Remove a sponsor once their subscription ends.
  */
 export type Sponsor = { name: string; url: string; logo: string; logoDark?: string };
 
