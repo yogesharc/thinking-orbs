@@ -24,40 +24,6 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Visitors per week as columns, the latest picked out, each value on its cap. */
-function Weeks() {
-  const { weeks } = TRAFFIC;
-  const max = Math.max(...weeks.map((w) => w.visitors));
-  return (
-    <div className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium">Visitors per week</h3>
-      <ul className="grid grid-cols-4 gap-2">
-        {weeks.map((w, i) => {
-          const before = weeks[i - 1]?.visitors;
-          return (
-            <li
-              key={w.week}
-              tabIndex={0}
-              aria-label={`Week of ${w.week}: ${full(w.visitors)} visitors`}
-              className="group relative flex flex-col items-center gap-1.5 rounded-lg pt-1 outline-none focus-visible:ring-1 focus-visible:ring-foreground/30"
-            >
-              <span className="text-xs text-muted-foreground tabular-nums">{full(w.visitors)}</span>
-              <span className="flex h-16 items-end self-stretch justify-center border-b border-foreground/10">
-                <span
-                  className={`block w-6 rounded-t-[4px] transition-opacity group-hover:opacity-80 ${i === weeks.length - 1 ? "bg-foreground/70" : "bg-foreground/25"}`}
-                  style={{ height: `${(w.visitors / max) * 100}%` }}
-                />
-              </span>
-              <span className="text-xs text-muted-foreground">{w.week}</span>
-              {before && <Tip value={`${w.visitors > before ? "+" : ""}${Math.round((w.visitors / before - 1) * 100)}%`} label="on the week before" />}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
 type Row = { name: string; visitors: number; search?: boolean };
 
 /** A ranked list: name, a bar from one baseline, the count. Hover or focus a row for its share of visitors. */
@@ -94,7 +60,7 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
   );
 }
 
-/** /advertise's traffic, laid out like an analytics view: the headline numbers, the weekly trend, then where visitors come from. */
+/** /advertise's traffic, laid out like an analytics view: the headline numbers, then where visitors come from. */
 export function Traffic() {
   return (
     <section className="flex flex-col gap-6 rounded-2xl bg-foreground/[0.04] p-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)] light:ring-1 light:ring-foreground/12">
@@ -103,7 +69,6 @@ export function Traffic() {
         <Stat label="Page views" value={TRAFFIC.pageViews} />
         <Stat label="Desktop" value={TRAFFIC.desktop} />
       </dl>
-      <Weeks />
       <Bars title="Countries" rows={TRAFFIC.countries} color={() => "bg-foreground/70"}>
         <p className="text-xs text-muted-foreground">+ {full(TRAFFIC.otherCountries)} from other countries</p>
       </Bars>

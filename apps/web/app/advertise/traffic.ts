@@ -6,13 +6,6 @@ export const TRAFFIC = {
   visitors: 3657,
   pageViews: "~6K",
   desktop: "88%",
-  /** Visitors per week, oldest first. */
-  weeks: [
-    { week: "Nov 16", visitors: 715 },
-    { week: "Nov 23", visitors: 847 },
-    { week: "Nov 30", visitors: 911 },
-    { week: "Dec 7", visitors: 975 },
-  ],
   countries: [
     { name: "United States", visitors: 717 },
     { name: "India", visitors: 683 },

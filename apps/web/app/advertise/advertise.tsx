@@ -18,12 +18,44 @@ const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
   unavailable: { tone: "off", text: "Checkout couldn't start just now. Try again in a minute." },
 };
 
-const PERKS = [
-  "Your logo on the homepage, under the pitch. On desktop it stays in view the whole way down the page.",
-  "A direct link to your site.",
-  `${SLOTS} sponsors at most, so yours never gets lost in a wall of logos.`,
-  "Billed monthly. Cancel any time.",
+/** Who the site's visitors are, as tags. */
+const AUDIENCE: [string, string[]][] = [
+  ["Who", ["Developers", "Designers"]],
+  ["Building", ["Chat apps", "Coding agents", "Copilots"]],
+  ["Good fit for", ["Dev tools", "AI infrastructure", "Design tools"]],
 ];
+
+const PERKS: [string, string][] = [
+  ["Placement", "Homepage, under the pitch"],
+  ["On desktop", "In view the whole way down"],
+  ["Link", "Straight to your site"],
+  ["Slots", `${SLOTS} at most`],
+  ["Billing", "Monthly, cancel any time"],
+];
+
+/** Label and value rows between hairlines, for scanning rather than reading. */
+function Facts({ title, rows }: { title: string; rows: [string, React.ReactNode][] }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-sm font-medium tracking-[-0.01em]">{title}</h2>
+      <dl className="flex flex-col divide-y divide-foreground/10 border-y border-foreground/10">
+        {rows.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-3 py-2.5 text-sm">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="flex flex-wrap gap-1.5 text-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+const tags = (values: string[]) =>
+  values.map((v) => (
+    <span key={v} className="rounded-md bg-fill px-2 py-0.5">
+      {v}
+    </span>
+  ));
 
 /** The slots as a row of dots: filled for taken, an outline for free. */
 function Slots() {
@@ -60,11 +92,7 @@ function Pricing() {
       ) : (
         <p className="rounded-lg bg-fill py-2 text-center text-sm text-muted-foreground">Sold out</p>
       )}
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        {slotsLeft
-          ? "Checkout asks for your company name, website and a link to your logo. It goes live within a day."
-          : "Slots open up when a sponsor leaves. Check back soon."}
-      </p>
+      <p className="text-xs text-muted-foreground">{slotsLeft ? "Live within a day" : "Opens when a sponsor leaves"}</p>
     </div>
   );
 }
@@ -110,29 +138,13 @@ export function Advertise({ stars, status }: { stars: number | null; status?: st
               {note.text}
             </p>
           )}
-          <div className="flex flex-col gap-3">
-            <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em]">
-              Advertise
-              <span className="block text-muted-foreground">on Thinking Orbs</span>
-            </h1>
-            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Thinking Orbs is where developers and designers come for AI status indicators: the orbs that show an agent working, thinking or
-              searching. They&apos;re building chat apps, coding agents and copilots, a good crowd for dev tools, AI infrastructure and design
-              tools.
-            </p>
-          </div>
+          <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em]">
+            Advertise
+            <span className="block text-muted-foreground">on Thinking Orbs</span>
+          </h1>
+          <Facts title="Audience" rows={AUDIENCE.map(([label, values]) => [label, tags(values)])} />
           <Traffic />
-          <section className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium tracking-[-0.01em]">What you get</h2>
-            <ul className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
-              {PERKS.map((p) => (
-                <li key={p} className="flex gap-2.5">
-                  <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Facts title="What you get" rows={PERKS} />
           <Preview />
           {backers.length > 0 && (
             <section className="flex flex-col gap-3">
