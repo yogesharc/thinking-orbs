@@ -16,5 +16,9 @@ export const TRAFFIC = {
     { name: "Japan", visitors: 111 },
     { name: "Singapore", visitors: 101 },
   ],
+  /**
+   * Vercel's "other" row as it reports it. Its country rows add up to a little more than `visitors`
+   * (3,764 against 3,657): Vercel's breakdowns don't sum to its total. Copy both as reported rather than deriving one.
+   */
   otherCountries: 1598,
 };
