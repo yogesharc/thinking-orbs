@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     const session = await dodo().checkoutSessions.create({
       product_cart: [{ product_id: product, quantity: 1 }],
       custom_fields: [...SPONSOR_FIELDS],
-      return_url: new URL("/advertise", req.nextUrl.origin).toString(),
+      return_url: new URL("/advertise/thanks", req.nextUrl.origin).toString(),
       // Without it Dodo hides checkout's back button.
       cancel_url: new URL("/advertise?status=left", req.nextUrl.origin).toString(),
     });

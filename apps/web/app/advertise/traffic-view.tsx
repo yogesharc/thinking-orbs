@@ -15,9 +15,13 @@ function Tip({ value, label }: { value: string; label: string }) {
   );
 }
 
+/** The frame every card on /advertise wears. */
+const FRAME =
+  "rounded-2xl bg-foreground/[0.04] shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)] light:ring-1 light:ring-foreground/12";
+
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 px-3 py-3 first:pl-0 sm:px-4">
+    <div className={`flex flex-col gap-1 px-4 py-3.5 sm:px-5 ${FRAME}`}>
       <dt className="text-sm whitespace-nowrap text-muted-foreground">{label}</dt>
       <dd className="text-2xl font-medium tracking-[-0.02em]">{value}</dd>
     </div>
@@ -60,37 +64,39 @@ function Bars({ title, sub, rows, color, children }: { title: string; sub?: Reac
   );
 }
 
-/** /advertise's traffic, laid out like an analytics view: the headline numbers, then where visitors come from. */
+/** /advertise's traffic, laid out like an analytics view: a card per headline number, then where visitors come from. */
 export function Traffic() {
   return (
-    <section className="flex flex-col gap-6 rounded-2xl bg-foreground/[0.04] p-6 shadow-[0_0_0_0.5px_color-mix(in_oklab,var(--foreground)_12%,transparent)] light:bg-white light:shadow-[0_1px_2px_rgb(0_0_0/0.07),0_1px_1px_rgb(0_0_0/0.04)] light:ring-1 light:ring-foreground/12">
-      <dl className="grid grid-cols-3 divide-x divide-foreground/10">
+    <section className="flex flex-col gap-4">
+      <dl className="grid grid-cols-3 gap-3 sm:gap-4">
         <Stat label="Visitors" value={compact(TRAFFIC.visitors)} />
         <Stat label="Page views" value={TRAFFIC.pageViews} />
         <Stat label="Desktop" value={TRAFFIC.desktop} />
       </dl>
-      <Bars title="Countries" rows={TRAFFIC.countries} color={() => "bg-foreground/70"}>
-        <p className="text-xs text-muted-foreground">+ {full(TRAFFIC.otherCountries)} from other countries</p>
-      </Bars>
-      <Bars
-        title="Referrers"
-        sub={
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <span>About half of visitors come from search.</span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-[2px] bg-pink-500 light:bg-pink-600" />
-              Search
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-[2px] bg-foreground/40 light:bg-foreground/35" />
-              Other
-            </span>
-          </p>
-        }
-        rows={TRAFFIC.referrers}
-        color={(r) => (r.search ? "bg-pink-500 light:bg-pink-600" : "bg-foreground/40 light:bg-foreground/35")}
-      />
-      <p className="text-xs text-muted-foreground">Vercel Analytics, last 30 days</p>
+      <div className={`flex flex-col gap-6 p-6 ${FRAME}`}>
+        <Bars title="Countries" rows={TRAFFIC.countries} color={() => "bg-foreground/70"}>
+          <p className="text-xs text-muted-foreground">+ {full(TRAFFIC.otherCountries)} from other countries</p>
+        </Bars>
+        <Bars
+          title="Referrers"
+          sub={
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <span>About half of visitors come from search.</span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-3 rounded-[2px] bg-pink-500 light:bg-pink-600" />
+                Search
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-3 rounded-[2px] bg-foreground/40 light:bg-foreground/35" />
+                Other
+              </span>
+            </p>
+          }
+          rows={TRAFFIC.referrers}
+          color={(r) => (r.search ? "bg-pink-500 light:bg-pink-600" : "bg-foreground/40 light:bg-foreground/35")}
+        />
+        <p className="text-xs text-muted-foreground">Vercel Analytics, last 30 days</p>
+      </div>
     </section>
   );
 }

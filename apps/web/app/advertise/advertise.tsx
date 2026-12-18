@@ -7,15 +7,14 @@ import { theme, type Mode } from "../orbs-data";
 import { PRICE, SLOTS, slotsLeft } from "../backers";
 import { Traffic } from "./traffic-view";
 
-/** What checkout's return says, by Dodo's `status` or ours. Anything else shows nothing. */
-const NOTES: Record<string, { tone: "ok" | "off"; text: string }> = {
-  active: { tone: "ok", text: "Thanks, your slot is booked. Your logo goes live within a day, and you'll get an email when it's up." },
-  succeeded: { tone: "ok", text: "Thanks, your slot is booked. Your logo goes live within a day, and you'll get an email when it's up." },
-  failed: { tone: "off", text: "The payment didn't go through, so nothing was charged. You can try again below." },
-  cancelled: { tone: "off", text: "Checkout was cancelled. You can start again below." },
-  left: { tone: "off", text: "You left checkout. Your slot isn't booked; you can start again below." },
-  sold_out: { tone: "off", text: "The last slot just went. Check back soon." },
-  unavailable: { tone: "off", text: "Checkout couldn't start just now. Try again in a minute." },
+/** Why checkout came back here, by Dodo's `status` or ours; a paid checkout goes to /advertise/thanks instead. */
+const NOTES: Record<string, string> = {
+  failed: "The payment didn't go through, so nothing was charged. You can try again below.",
+  cancelled: "Checkout was cancelled. You can start again below.",
+  expired: "Checkout expired before it went through. You can start again below.",
+  left: "You left checkout. Your slot isn't booked; you can start again below.",
+  sold_out: "The last slot just went. Check back soon.",
+  unavailable: "Checkout couldn't start just now. Try again in a minute.",
 };
 
 /** Who the site's visitors are, as tags. */
@@ -134,8 +133,8 @@ export function Advertise({ stars, status }: { stars: number | null; status?: st
       <div className="mx-auto grid w-full max-w-5xl gap-12 px-4 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16 lg:py-24">
         <div className="flex flex-col gap-10">
           {note && (
-            <p role="status" className={`rounded-xl px-4 py-3 text-sm ${note.tone === "ok" ? "bg-emerald-500/10 text-emerald-400 light:text-emerald-700" : "bg-fill text-foreground"}`}>
-              {note.text}
+            <p role="status" className="rounded-xl bg-fill px-4 py-3 text-sm text-foreground">
+              {note}
             </p>
           )}
           <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em]">
