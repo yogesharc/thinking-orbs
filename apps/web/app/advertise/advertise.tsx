@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Orb } from "@/registry/orb/orb";
-import { BackerLink, SiteHeader } from "../orbs";
+import { SiteHeader } from "../orbs";
 import { theme, type Mode } from "../orbs-data";
-import { backers, PRICE, SLOTS, slotsLeft } from "../backers";
+import { PRICE, SLOTS, slotsLeft } from "../backers";
 import { Traffic } from "./traffic-view";
 
 /** What checkout's return says, by Dodo's `status` or ours. Anything else shows nothing. */
@@ -138,20 +138,10 @@ export function Advertise({ stars, status }: { stars: number | null; status?: st
               {note.text}
             </p>
           )}
-          <div className="flex flex-col gap-5">
-            <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em]">
-              Advertise
-              <span className="block text-muted-foreground">on Thinking Orbs</span>
-            </h1>
-            {backers.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="text-sm text-muted-foreground">Sponsored by</span>
-                {backers.map((s) => (
-                  <BackerLink key={s.url} backer={s} className="h-6" />
-                ))}
-              </div>
-            )}
-          </div>
+          <h1 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em]">
+            Advertise
+            <span className="block text-muted-foreground">on Thinking Orbs</span>
+          </h1>
           <Facts title="Audience" rows={AUDIENCE.map(([label, values]) => [label, tags(values)])} />
           <Traffic />
           <Facts title="What you get" rows={PERKS} />
